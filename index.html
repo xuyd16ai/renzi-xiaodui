@@ -449,7 +449,7 @@
     </dialog>
 
     <script>
-      const totalVocabulary = [
+      const archivedVocabulary = [
         { id: "rain-chang-tone", word: "一场雨（二声）", help: "这里“场”读二声 cháng，是表示事情发生一次的量词，比如一场雨、一场雪。", abstract: false },
         { id: "match-chang-tone", word: "一场比赛（三声）", help: "这里“场”读三声 chǎng，表示比赛进行的场地或一场比赛。和“一场雨”的读音不同。", abstract: false },
         { id: "grape-counting", word: "一串葡萄，一串项链，一颗葡萄", help: "“串”可以数连在一起的葡萄或珠子；“颗”可以数一粒粒圆圆的葡萄。", abstract: false },
@@ -551,8 +551,52 @@
         { id: "traffic", word: "堵车", help: "路上车太多，车开得很慢，甚至动不了。", abstract: false }
       ];
 
-      const initialVocabulary = totalVocabulary.slice(0, 31);
-      const VOCABULARY_VERSION = 8;
+      const currentVocabulary = [
+        { id: "grapes-not-satisfied", word: "酸甜可口的葡萄，吃不到，有点不甘心", help: "酸甜可口是味道又酸又甜、很好吃；不甘心是很想得到却没得到，心里觉得不服气、难以接受。", abstract: true },
+        { id: "sour-grapes", word: "吃不到葡萄说葡萄酸", help: "比喻自己得不到某样东西，就说那东西不好，像是安慰自己。故事里狐狸够不到葡萄，就说葡萄是酸的。", abstract: true },
+        { id: "defeated-honorable", word: "虽败犹荣（项羽）", help: "虽败犹荣是虽然没有获胜，但表现勇敢、努力，仍然值得尊敬。这里用项羽作例子。", abstract: true },
+        { id: "hardship-idioms", word: "吃苦耐劳、千辛万苦、苦尽甘来、同甘共苦、艰苦奋斗", help: "吃苦耐劳是能承受辛苦、努力做事；千辛万苦是经历很多困难；苦尽甘来是苦日子过去、好日子到来；同甘共苦是一起分享快乐、一起承担困难；艰苦奋斗是努力克服困难。", abstract: true },
+        { id: "do-not-impose", word: "己所不欲，勿施于人", help: "自己不喜欢的事，也不要强加给别人。比如：你不希望别人抢你的玩具，你也不要抢别人的玩具。", abstract: true },
+        { id: "keep-promises", word: "与朋友交，言而有信", help: "和朋友交往要讲信用；答应别人的事，要尽力做到。", abstract: true },
+        { id: "rules-square-circle", word: "不以规矩，不能成方圆", help: "没有规矩和规则，事情就难以做好。比如军队要遵守军令；读到李白、李世民的故事时，也可以看看他们怎样按规则行事。", abstract: true },
+        { id: "cheer-jump-silent", word: "欢呼雀跃、鸦雀无声", help: "欢呼雀跃是高兴得又欢呼又跳起来；鸦雀无声是非常安静，连鸟叫声都听不见。", abstract: true },
+        { id: "grand-scenery", word: "雄伟壮观", help: "景象高大、宏伟，看起来很壮丽。", abstract: true },
+        { id: "ambition", word: "雄心壮志", help: "心里有远大的目标，也有努力去实现目标的志向。", abstract: true },
+        { id: "good-friend-idiom", word: "良师益友", help: "既能教给我们知识，又能和我们友好相处、帮助我们的老师或朋友。", abstract: true },
+        { id: "elephant-weight-question", word: "大象到底／究竟有多重呢", help: "到底和究竟都可以用来加强提问语气；这句话是在问大象的重量。", abstract: true },
+        { id: "officials-scale-question", word: "官员们说：谁有力气提得起这杆大秤呢？", help: "官员们看见秤很大很重，就在商量谁能把它提起来。大秤是用来称重的大秤。", abstract: false },
+        { id: "caochong-weighing", word: "照曹冲的办法做，果然称出了大象的重量", help: "果然表示事情和预想的一样。曹冲的办法是让大象上船，记下船下沉的位置，再用石头称出相同的重量。", abstract: true },
+        { id: "elephant-big", word: "又高又大，身子像一堵墙，腿像四根柱子", help: "用墙和柱子来比喻大象的身体和腿，写出大象又高又大的样子。", abstract: true },
+        { id: "speak-cao-cao", word: "说曹操，曹操到", help: "刚提到某个人，那个人恰好就来了。", abstract: true },
+        { id: "li-shimin-military", word: "李世民是出色的军事家，有出色的军事才能", help: "出色是做得很好；军事家是擅长军事谋划和指挥的人；军事才能是处理军事事情的本领。", abstract: true },
+        { id: "tang-taizong-title", word: "大家称呼李世民为唐太宗", help: "称呼是叫一个人的名字或称号；唐太宗是李世民做皇帝时的庙号。", abstract: true },
+        { id: "cheng-pronunciations", word: "名称（称 chēng），称心如意（称 chèn）", help: "“名称”里的称读 chēng；“称心如意”里的称读 chèn，意思是合自己的心意。", abstract: true },
+        { id: "measure-officials", word: "一位官员，一名宇航员，一员大将", help: "位、名、员都可以用来数人：“位”比较客气；“名”常用于身份或职业；“员”可以用来称一位将领。", abstract: true },
+        { id: "roots-grow", word: "生根发芽、扎根", help: "生根发芽是植物长出根和嫩芽；扎根是把根扎进土里，也可以比喻在一个地方安定下来。", abstract: true },
+        { id: "pull-root-hair", word: "连根拔起，一根头发", help: "“连根拔起”是把植物连根从土里拔出来；“一根头发”里的根是量词，用来数细长的东西。", abstract: true },
+        { id: "pillar-support", word: "支柱、顶梁柱", help: "支柱是支撑东西的柱子；顶梁柱是撑住房梁的柱子，也比喻能承担重要责任的人。", abstract: true },
+        { id: "blind-elephant", word: "盲人摸象的道理", help: "每个人只摸到大象的一部分，就以为自己知道大象全部的样子。这个故事提醒我们多听不同意见、看完整情况。", abstract: true },
+        { id: "meeting", word: "会议", help: "许多人为了商量或处理事情，聚在一起开会。", abstract: false },
+        { id: "enemy-sends-army", word: "敌人发兵来了，赶紧商议对策", help: "发兵是派出军队；商议是大家一起商量；对策是应对问题的办法。", abstract: true },
+        { id: "liuguanzhang-decision", word: "刘关张决议：去打吕布", help: "决议是经过讨论后作出的决定。这里说刘备、关羽、张飞商量后决定去打吕布。", abstract: true },
+        { id: "zhouyu-suggestion", word: "周瑜建议和刘备结盟", help: "建议是提出一个想法供大家考虑；结盟是结成同盟、互相合作。", abstract: true },
+        { id: "inconceivable", word: "不可思议", help: "事情特别奇怪或出乎意料，让人觉得难以想象。", abstract: true },
+        { id: "meeting-speak", word: "大家在会议上积极发言", help: "积极发言是主动、认真地说出自己的想法。", abstract: false },
+        { id: "discuss-weighing", word: "讨论如何称重", help: "讨论是大家一起说想法、听意见，再找出办法；称重是测量物品有多重。", abstract: true },
+        { id: "debate-war", word: "刘备和孙权辩论是不是应该和曹操开战；他们有不同的论点", help: "辩论是围绕一个问题说出各自的理由；论点是自己最主要的看法。这里讨论的是要不要和曹操开战。", abstract: true },
+        { id: "argument-activity", word: "争论有点像吵架；争论活动方案", help: "争论是大家意见不同、各自讲理由，有时声音会比较大，但不一定是吵架。比如大家可以争论活动方案，最后商量出办法。", abstract: true },
+        { id: "no-matter-weather", word: "无论下雨还是晴天，都要去图书馆", help: "无论……还是……表示不管哪种情况，后面的事情都一样。", abstract: true },
+        { id: "heavy-double-meaning", word: "沉重的桌子；曹操沉重地打击了吕布", help: "沉重可以说东西分量很重；也可以形容打击或影响很严重。", abstract: true },
+        { id: "lift-lightly", word: "举重若轻", help: "举起很重的东西却像举轻物一样轻松；比喻有本领的人能轻松处理困难或重要的事情。", abstract: true },
+        { id: "value-stratagems", word: "重视、看重谋士的计策", help: "重视、看重都是认为重要、认真对待；谋士是替人出主意的人，计策是解决事情的办法。", abstract: true }
+      ];
+
+      const totalVocabulary = [
+        ...currentVocabulary,
+        ...archivedVocabulary.filter((archived) => !currentVocabulary.some((current) => current.id === archived.id))
+      ];
+      const initialVocabulary = currentVocabulary;
+      const VOCABULARY_VERSION = 9;
       const LEGACY_DEFAULT_IDS = new Set([
         "umbrella", "harvest", "steady", "drought", "endure", "border", "mouth", "whisper", "dive",
         "effort", "petals", "lack", "clay", "collapse", "judge", "carriage", "comfort", "rumble",
@@ -571,7 +615,14 @@
         "defeated-honorable", "joy-in-hardship", "do-not-impose", "keep-promises", "rules-square-circle",
         "familiar-face", "sparrow-organs", "cheer-jump", "silent-like-birds", "clever-plan", "icing-on-cake",
         "grand-scenery", "ambition", "owl-mice", "eagle-wings", "geese-soar", "team-leader",
-        "friendship-good-friend", "colorful-sounds-one", "colorful-sounds-two", "colorful-sounds-three"
+        "friendship-good-friend", "colorful-sounds-one", "colorful-sounds-two", "colorful-sounds-three",
+        "grapes-not-satisfied", "hardship-idioms", "cheer-jump-silent", "good-friend-idiom",
+        "elephant-weight-question", "officials-scale-question", "caochong-weighing", "elephant-big",
+        "speak-cao-cao", "li-shimin-military", "tang-taizong-title", "cheng-pronunciations",
+        "measure-officials", "roots-grow", "pull-root-hair", "pillar-support", "blind-elephant",
+        "meeting", "enemy-sends-army", "liuguanzhang-decision", "zhouyu-suggestion", "inconceivable",
+        "meeting-speak", "discuss-weighing", "debate-war", "argument-activity", "no-matter-weather",
+        "heavy-double-meaning", "lift-lightly", "value-stratagems"
       ]);
       const REMOVED_WORDS = new Set(["使劲", "插了三支蜡烛", "跌了一跤", "淌着水过河"]);
       const PLANETS = [
