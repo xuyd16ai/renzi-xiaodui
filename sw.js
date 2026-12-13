@@ -1,4 +1,4 @@
-const CACHE = "reading-squad-v12";
+const CACHE = "reading-squad-v13";
 const APP_FILES = [
   "./",
   "./index.html",

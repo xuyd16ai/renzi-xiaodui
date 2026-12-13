@@ -551,7 +551,7 @@
         { id: "traffic", word: "堵车", help: "路上车太多，车开得很慢，甚至动不了。", abstract: false }
       ];
 
-      const currentVocabulary = [
+      const previousRoundVocabulary = [
         { id: "grapes-not-satisfied", word: "酸甜可口的葡萄，吃不到，有点不甘心", help: "酸甜可口是味道又酸又甜、很好吃；不甘心是很想得到却没得到，心里觉得不服气、难以接受。", abstract: true },
         { id: "sour-grapes", word: "吃不到葡萄说葡萄酸", help: "比喻自己得不到某样东西，就说那东西不好，像是安慰自己。故事里狐狸够不到葡萄，就说葡萄是酸的。", abstract: true },
         { id: "defeated-honorable", word: "虽败犹荣（项羽）", help: "虽败犹荣是虽然没有获胜，但表现勇敢、努力，仍然值得尊敬。这里用项羽作例子。", abstract: true },
@@ -591,12 +591,37 @@
         { id: "value-stratagems", word: "重视、看重谋士的计策", help: "重视、看重都是认为重要、认真对待；谋士是替人出主意的人，计策是解决事情的办法。", abstract: true }
       ];
 
+      const currentVocabulary = [
+        { id: "simple-question", word: "这道题这么简单，全班居然才五个人做对", help: "居然表示事情出乎意料。这句话说题目看起来简单，但全班只有五个人答对，让人觉得很意外。", abstract: true },
+        { id: "late-arrival", word: "你怎么才来啊", help: "这句话是在问对方为什么来得这么晚；说话时可以注意语气，避免让对方觉得被责怪。", abstract: false },
+        { id: "apple-question", word: "这个苹果到底好不好吃啊", help: "到底用在问句里，可以加强语气，表示很想知道苹果好不好吃。", abstract: true },
+        { id: "zhugeliang-question", word: "诸葛亮究竟有多厉害啊", help: "究竟用在问句里，可以加强语气；这句话是在问诸葛亮有多么聪明、有本领。", abstract: true },
+        { id: "xiang-detailed-look", word: "端详宝剑、端详灯笼；我仔细端详这把宝剑。", help: "端详是仔细地看。例句：我仔细端详这把宝剑，发现剑身上刻着花纹。也可以说端详灯笼，看看它的颜色和图案。", abstract: true },
+        { id: "award-judging", word: "评奖", help: "大家按照一定的标准评选，决定谁或什么作品获奖。", abstract: true },
+        { id: "weighing", word: "称重", help: "用秤或其他工具测一测东西有多重。", abstract: false },
+        { id: "urge", word: "催促：你快点，别磨蹭", help: "催促是提醒别人快一些。比如：“你快点，别磨蹭。”磨蹭是做事慢吞吞、拖拖拉拉。", abstract: true },
+        { id: "exquisite-translucent", word: "玲珑剔透：东西精致透亮，头脑很灵活（司马光、曹冲）", help: "玲珑剔透可以形容东西小巧精致、明亮通透；也可以形容人聪明灵活。司马光和曹冲都很聪明，能想出巧妙的办法。", abstract: true },
+        { id: "small-delicate", word: "小巧玲珑", help: "形容东西小小的、精致可爱。例句：这只小木船做得小巧玲珑，连船桨和船舱都很清楚。", abstract: true },
+        { id: "battle-details", word: "战场的详情（战场的详细情况）", help: "详情是详细的情况。战场的详情，就是战场上发生了什么、敌我双方在哪里等具体情况。", abstract: true },
+        { id: "familiar-story", word: "朱元璋对司马光的故事耳熟能详", help: "耳熟能详是听过很多次，熟悉到可以清楚地讲出来。这句话说朱元璋很熟悉司马光的故事。", abstract: true },
+        { id: "teacher-detailed-answer", word: "老师详细地回答小明的问题", help: "详细地回答是把事情说得具体、清楚，不只简单说一两句话。", abstract: true },
+        { id: "banner-words", word: "横幅、条幅", help: "横幅是横着挂的长条布或纸；条幅是长条形的布或纸，可以横挂也可以竖挂，上面常写着字。", abstract: true },
+        { id: "short-article", word: "这篇文章很短：篇幅很短", help: "篇幅指文章或书的长度。篇幅很短，就是文章的字数不多、读起来很快。", abstract: true },
+        { id: "evaluate-xiangyu", word: "你来评价一下项羽", help: "评价是根据人物做过的事，说说他的优点、缺点或表现。比如可以评价项羽勇敢，也可以讨论他做事的结果。", abstract: true },
+        { id: "comment-zhugeliang", word: "你给诸葛亮一个评语：好评还是差评", help: "评语是对一个人或一件事的简短评价。好评是肯定、赞扬；差评是指出不满意的地方。评价时要说清理由。", abstract: true },
+        { id: "judge-and-jury", word: "谁来评判一个东西好不好？评委", help: "评判是根据标准判断好不好；评委是负责评选、判断并决定结果的人。", abstract: true },
+        { id: "comment-analects", word: "你给《论语》写一个评论：这本书好不好看，能不能学到知识和道理", help: "评论是读过或了解一件事物后，说说自己的看法和理由。可以写《论语》读起来怎么样，能学到什么知识和道理。", abstract: true }
+      ];
+
+      const currentIds = new Set(currentVocabulary.map((item) => item.id));
+      const previousRoundIds = new Set(previousRoundVocabulary.map((item) => item.id));
       const totalVocabulary = [
         ...currentVocabulary,
-        ...archivedVocabulary.filter((archived) => !currentVocabulary.some((current) => current.id === archived.id))
+        ...previousRoundVocabulary.filter((previous) => !currentIds.has(previous.id)),
+        ...archivedVocabulary.filter((archived) => !currentIds.has(archived.id) && !previousRoundIds.has(archived.id))
       ];
       const initialVocabulary = currentVocabulary;
-      const VOCABULARY_VERSION = 9;
+      const VOCABULARY_VERSION = 10;
       const LEGACY_DEFAULT_IDS = new Set([
         "umbrella", "harvest", "steady", "drought", "endure", "border", "mouth", "whisper", "dive",
         "effort", "petals", "lack", "clay", "collapse", "judge", "carriage", "comfort", "rumble",
@@ -622,7 +647,10 @@
         "measure-officials", "roots-grow", "pull-root-hair", "pillar-support", "blind-elephant",
         "meeting", "enemy-sends-army", "liuguanzhang-decision", "zhouyu-suggestion", "inconceivable",
         "meeting-speak", "discuss-weighing", "debate-war", "argument-activity", "no-matter-weather",
-        "heavy-double-meaning", "lift-lightly", "value-stratagems"
+        "heavy-double-meaning", "lift-lightly", "value-stratagems", "simple-question", "late-arrival",
+        "apple-question", "zhugeliang-question", "xiang-detailed-look", "award-judging", "weighing", "urge",
+        "exquisite-translucent", "small-delicate", "battle-details", "familiar-story", "teacher-detailed-answer",
+        "banner-words", "short-article", "evaluate-xiangyu", "comment-zhugeliang", "judge-and-jury", "comment-analects"
       ]);
       const REMOVED_WORDS = new Set(["使劲", "插了三支蜡烛", "跌了一跤", "淌着水过河"]);
       const PLANETS = [
